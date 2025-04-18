@@ -33,10 +33,19 @@ def set_folder_to_gitignore(varname:str)->str:
     """
     Set up a .gitignore file to ignore folders.
     """
-
-    with open('.gitignore', 'a') as f:
-        f.write('{varname}/\n')
-
+    varname = os.path.basename(varname)
+    with open('.gitignore', 'r') as f:
+        content  = f.read()
+        if varname not in content:
+            # Check if the folder is already in .gitignore
+            # If not, add it
+            if not os.path.exists('.gitignore'):
+                with open('.gitignore', 'w') as f:
+                    f.write(f'\n{varname}/\n')
+            else:
+                # Append the folder to .gitignore
+                with open('.gitignore', 'a') as f:
+                    f.write(f'{varname}/\n')
     return varname
 
 def create_folder_if_not_exists(folder_path:str)->str:
