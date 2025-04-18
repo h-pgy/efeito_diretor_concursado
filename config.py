@@ -91,8 +91,8 @@ PROCESSED_DATA_DIR: str=load_folder_varname('PROCESSED_DATA_DIR', add_to_ignore=
 MODEL_DIR: str=load_folder_varname('MODEL_DIR', add_to_ignore=False)   
 DATA_VIZ_DIR: str=load_folder_varname('DATA_VIZ_DIR', add_to_ignore=False)  
 
-
-MICRODADOS_SAEB_2019_URL: str = 'https://download.inep.gov.br/microdados/microdados_saeb_2019.zip'
-MICRODADOS_CENSO_ESCOLAR_2019_URL: str = 'https://download.inep.gov.br/dados_abertos/microdados_censo_escolar_2019.zip'
+GDRIVE_BASE_URL = 'https://drive.google.com/uc?id={file_id}'
+MICRODADOS_SAEB_2019_URL: str = GDRIVE_BASE_URL.format(file_id='1dhySd0K91EzKDFOT6UvcQ8AzI4sDm3aY')
+MICRODADOS_CENSO_ESCOLAR_2019_URL: str = GDRIVE_BASE_URL.format(file_id='1S0nSt5w0xjyVTJpviMijmqXiwX9DPsmj')
 
 

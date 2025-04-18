@@ -1,5 +1,6 @@
 import requests
 import os
+import gdown
 from config import RAW_DATA_DIR
 
 def download_file(url: str, local_filename: str) -> str:
@@ -22,7 +23,25 @@ def download_file(url: str, local_filename: str) -> str:
     assert os.path.exists(local_filename), f"File {local_filename} was not downloaded successfully."
     return local_filename
 
-def download_to_raw(url: str, filename: str) -> str:
+
+def download_gdrive_file(url: str, local_filename: str) -> str:
+    """
+    Download a file from Google Drive using gdown.
+    Args:
+        url (str): The Google Drive URL of the file to download.
+        local_filename (str): The local path where the file will be saved.
+    Returns:
+        str: The local path of the downloaded file.
+    """
+ 
+    # Download the file using gdown
+    gdown.download(url, local_filename, quiet=False)
+
+    assert os.path.exists(local_filename), f"File {local_filename} was not downloaded successfully."
+
+    return local_filename
+
+def download_to_raw(url: str, filename: str, google_drive:bool=False) -> str:
     """
     Download a file from a URL and save it to the RAW_DATA_DIR.
 
@@ -36,9 +55,13 @@ def download_to_raw(url: str, filename: str) -> str:
     # Define the path to save the downloaded file
     local_filename = os.path.join(RAW_DATA_DIR, filename)
     
-    if os.path.exists:
-        print('File already downloaded')
+    if os.path.exists(local_filename) and os.path.isfile(local_filename):
+        print(f'File already downloaded: {local_filename}')
         return local_filename
 
+    if google_drive:
+        # Download the file using gdown
+        return download_gdrive_file(url, local_filename)
+    
     # Download the file
     return download_file(url, local_filename)
