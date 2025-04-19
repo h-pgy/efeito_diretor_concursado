@@ -66,7 +66,7 @@ def read_csv(file_name:str, folder:Optional[str]=None, **read_kwargs)->pd.DataFr
             raise FileNotFoundError(f"The folder '{folder}' does not exist.")
     
 
-    if not os.path.isfile(file_name):   
+    if not os.path.exists(file_path):   
         raise FileNotFoundError(f"The file '{file_name}' does not exist in the folder '{folder}'.")
 
     df: pd.DataFrame = pd.read_csv(file_path, **read_kwargs)
